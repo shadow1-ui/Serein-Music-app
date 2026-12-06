@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Serein</title>
+<link rel="icon" type="image/svg+xml" href="brand/Serein-icon.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ui-icons.css">
+</head>
+<body>
+<script>if (/Electron/.test(navigator.userAgent) || location.search.includes("desktop")) document.body.classList.add("desktop"); if (window.PulseNative) document.body.classList.add("android");</script>
+<script src="comet-splash.js"></script>
+<script src="splash.js"></script>
+<div id="splash" class="serein-intro" aria-hidden="true"><div class="sr-intro"><div class="sr-aperture"></div><div class="sr-symbol"><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" rx="116" fill="#121214"/><g transform="translate(48 32) scale(1.6875)"><defs><mask id="cut" maskUnits="userSpaceOnUse" x="-32" y="-32" width="320" height="320"><rect width="256" height="256" fill="white"/><path d="M127 104 L140 110 L111 163 L98 157 Z" fill="black"/></mask></defs><path d="M179 65 C155 43 107 41 81 59 C56 76 58 98 86 112 L147 141 C178 156 181 179 156 195 C129 212 88 204 64 183" fill="none" stroke="#F4F3F0" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" mask="url(#cut)"/></g></svg></div><div class="sr-name">Serein</div><div class="sr-tagline">Music wherever you want.</div><div class="sr-loading"></div></div></div>
+<script>
+window.__splPulse = preview => {
+  if (!window.__splTPL) window.__splTPL = document.getElementById('splash')?.outerHTML;
+  if (preview) { document.getElementById('splash')?.remove(); document.body.insertAdjacentHTML('beforeend', window.__splTPL); }
+  const el = document.getElementById('splash'); if (!el) return;
+  let on=true,sty='pulse';try{on=localStorage.getItem('pulse.splash')!=='0';sty=localStorage.getItem('pulse.splashStyle')||'pulse';}catch{}
+  const PN=window.PulseNative;
+  if(!preview){
+    try{PN?.setSplash?.(on);PN?.setSplashStyle?.(sty);}catch{}
+    if(!on){el.remove();window.pulseSplashDone=()=>{};return;}
+    if(PN?.nativeSplash?.()){document.documentElement.classList.add('native-splash');el.remove();window.pulseSplashDone=()=>{try{PN.splashDone();}catch{}};return;}
+    if(sty!=='pulse'&&window.PulseSplash&&PulseSplash.run(sty))return;
+  }
+  const root=document.documentElement,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  root.classList.add('splashing');if(!preview)root.classList.add('spl-hide');
+  const started=performance.now();let gone=false,ready=false;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(el.isConnected)el.classList.add('go')}));
+  function leave(){if(gone)return;gone=true;if(!el.isConnected)return;
+    root.classList.remove('spl-hide');requestAnimationFrame(()=>requestAnimationFrame(()=>{el.classList.add('out');root.classList.add('splash-out')}));
+    setTimeout(()=>{if(document.getElementById('splash')===el){el.remove();root.classList.remove('splashing','splash-out');dispatchEvent(new Event('pulse:splash-dismissed'))}},850);
+  }
+  const FIX=+(location.search.match(/splt=([\d.]+)/)||[])[1]||0;
+  if(FIX){window.pulseSplashDone=()=>{};return;}
+  window.pulseSplashDone=()=>{if(ready)return;ready=true;setTimeout(leave,Math.max(0,(rm?400:3500)-(performance.now()-started)))};
+  el.addEventListener('pointerdown',()=>{if(performance.now()-started>600)leave()});setTimeout(leave,9000);if(preview)setTimeout(leave,5200);
+};window.__splPulse();
+</script>
+<div class="titlebar" aria-hidden="true"><span>Serein</span></div>
+<div class="wall" id="wall" aria-hidden="true"></div>
+<div class="aurora" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+<canvas id="bgviz" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="scene" id="scene" aria-hidden="true"></div>
+<div class="scene top" id="sceneTop" aria-hidden="true"></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+<div class="app" id="app">
+  <!-- SIDEBAR -->
+  <aside class="side">
+    <button type="button" class="logo" id="btnCompactSide" aria-label="Свернуть панель" aria-expanded="true">
+      <div class="logo-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" aria-hidden="true"><g transform="translate(74 62) scale(3.59375)"><defs><mask id="cut" maskUnits="userSpaceOnUse" x="-32" y="-32" width="320" height="320"><rect width="256" height="256" fill="white"/><path d="M127 104 L140 110 L111 163 L98 157 Z" fill="black"/></mask></defs><path d="M179 65 C155 43 107 41 81 59 C56 76 58 98 86 112 L147 141 C178 156 181 179 156 195 C129 212 88 204 64 183" fill="none" stroke="#F4F3F0" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" mask="url(#cut)"/></g></svg></div>
+      <span>Serein</span>
+    </button>
+    <nav class="nav">
+      <button data-view="home" class="active"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>Главная</button>
+      <button data-view="library"><svg viewBox="0 0 24 24"><path d="M4 4h3v16H4zM10 4h3v16h-3zM15.5 4.6l2.9-.8 4.1 15.4-2.9.8z"/></svg>Медиатека</button>
+      <button data-view="playlists" class="m-only"><svg viewBox="0 0 24 24"><path d="M3 5h12v2H3zm0 4h12v2H3zm0 4h8v2H3zm14-8h4v2h-2v9.5a3 3 0 1 1-2-2.8z"/></svg>Плейлисты</button>
+      <button data-view="liked" class="d-only"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11.3A4.7 4.7 0 0 1 12 6.5a4.7 4.7 0 0 1 8 3.2C20 15.8 12 21 12 21z"/></svg>Любимое</button>
+      <button class="m-only" id="btnAddMobile"><svg viewBox="0 0 24 24"><path d="M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7z"/></svg>Добавить</button>
+      <button data-view="search"><svg viewBox="0 0 24 24"><path d="M10.5 3a7.5 7.5 0 0 1 6 12l4.5 4.5-1.5 1.5-4.5-4.5A7.5 7.5 0 1 1 10.5 3zm0 2.2a5.3 5.3 0 1 0 0 10.6 5.3 5.3 0 0 0 0-10.6z"/></svg>Поиск</button>
+      <button data-view="stats" class="d-only"><svg viewBox="0 0 24 24"><path d="M4 20V10h3v10zm6.5 0V4h3v16zM17 20v-7h3v7z"/></svg>Итоги</button>
+      <button data-view="settings" class="d-only"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7 7 0 0 0-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.47.47 0 0 0-.47.41l-.36 2.54a7 7 0 0 0-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.47.47 0 0 0 .12.61l2.03 1.58a6.3 6.3 0 0 0 0 1.88l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54a7 7 0 0 0 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.47.47 0 0 0-.12-.61zM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2z"/></svg>Настройки</button>
+    </nav>
+    <div class="side-actions">
+      <button class="btn-glow" id="btnAddLocal"><svg viewBox="0 0 24 24"><path d="M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7z"/></svg>Свои треки</button>
+      <button class="btn-yt" id="btnAddYT"><svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg>Из YouTube</button>
+    </div>
+    <div class="side-head"><span>Плейлисты</span><button class="icon-btn sm" id="btnNewPl" title="Новый плейлист"><svg viewBox="0 0 24 24"><path d="M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7z"/></svg></button></div>
+    <div class="pl-list" id="plList"></div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main" id="main"></main>
+
+  <!-- NOW PLAYING PANEL -->
+  <aside class="np" id="np">
+    <div class="np-top"><button class="icon-btn np-close" id="npClose" title="Свернуть"><svg viewBox="0 0 24 24"><path d="M5.6 8.6 12 15l6.4-6.4L19.8 10 12 17.8 4.2 10z"/></svg></button><div class="np-label">Сейчас играет</div></div>
+    <div class="np-stage" id="npStage">
+      <div class="vinyl" id="vinyl"><div class="vinyl-art" id="npArt"></div><div class="vinyl-hole"></div></div><i class="disc-sheen" aria-hidden="true"></i>
+      <div class="yt-frame" id="ytFrameWrap"><div id="ytPlayer"></div><div id="ytPlayer2"></div></div>
+    </div>
+    <div class="np-meta">
+      <div class="np-title" id="npTitle">Тишина</div>
+      <div class="np-artist" id="npArtist">Добавьте музыку, чтобы начать слушать</div>
+    </div>
+    <div class="np-tools">
+      <button class="tool" id="btnVideo" title="Показать видео (V)"><svg viewBox="0 0 24 24"><path d="M4 5h11a2 2 0 0 1 2 2v2.5l4-2.5v10l-4-2.5V17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg><span>Видео</span></button>
+      <button class="tool" id="btnLyrics" title="Текст песни (T)"><svg viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 1 4 4v5a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4zm-7 9h2a5 5 0 0 0 10 0h2a7 7 0 0 1-6 6.9V21h-2v-3.1A7 7 0 0 1 5 11z"/></svg><span>Текст</span></button>
+      <button class="tool" id="btnQueue" title="Очередь (Q)"><svg viewBox="0 0 24 24"><path d="M3 5h13v2H3zm0 4h13v2H3zm0 4h8v2H3zm11 0 7 4-7 4z"/></svg><span>Очередь</span></button>
+      <button class="tool dl-tool" id="btnDl" title="Скачать трек" hidden><svg viewBox="0 0 24 24"><path d="M11 3h2v10.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6zM5 19h14v2H5z"/></svg><span>Скачать</span></button>
+      <button class="tool" id="btnMix" title="Микс по треку — похожая музыка"><svg viewBox="0 0 24 24"><path d="M12 10a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM7.8 7.8l1.4 1.4a4 4 0 0 0 0 5.6l-1.4 1.4a6 6 0 0 1 0-8.4zm8.4 0a6 6 0 0 1 0 8.4l-1.4-1.4a4 4 0 0 0 0-5.6zM5 5l1.4 1.4a8 8 0 0 0 0 11.2L5 19A10 10 0 0 1 5 5zm14 0a10 10 0 0 1 0 14l-1.4-1.4a8 8 0 0 0 0-11.2z"/></svg><span>Микс</span></button>
+      <button class="tool" id="btnSurr" title="Объёмный звук"><svg viewBox="0 0 24 24"><path d="M12 10.2a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6z"/><path d="M12 6.5c5.5 0 10 2.5 10 5.5s-4.5 5.5-10 5.5S2 15 2 12s4.5-5.5 10-5.5zm0 2C7.4 8.5 4 10.3 4 12s3.4 3.5 8 3.5 8-1.8 8-3.5-3.4-3.5-8-3.5z"/><path d="M11 1.5h2v3.5h-2zM11 19h2v3.5h-2z"/></svg><span>Объём</span></button>
+      <button class="tool" id="btnImmersive" title="Визуализатор (F)"><svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4zm10 0h6v6h-2V6h-4zM4 14h2v4h4v2H4zm14 0h2v6h-6v-2h4z"/></svg><span>Визуализатор</span></button>
+    </div>
+    <div class="np-label q"><span>Далее в очереди</span><button class="np-all" id="btnQueueAll">Вся очередь →</button></div>
+    <div class="queue" id="queue"></div>
+  </aside>
+
+  <!-- PLAYER BAR -->
+  <footer class="bar" id="bar"><div class="mini-prog"><i id="miniProg"></i></div>
+    <div class="bar-track">
+      <div class="bar-art" id="barArt"></div>
+      <div class="bar-meta"><div class="bar-title" id="barTitle">—</div><div class="bar-artist" id="barArtist">Serein</div></div>
+      <button class="icon-btn like" id="barLike" title="В любимое (L)"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11.3A4.7 4.7 0 0 1 12 6.5a4.7 4.7 0 0 1 8 3.2C20 15.8 12 21 12 21z"/></svg></button>
+    </div>
+    <div class="bar-center">
+      <div class="ctrls">
+        <button class="icon-btn" id="btnShuffle" title="Перемешать (S)"><svg viewBox="0 0 24 24"><path d="M17 4l4 4-4 4V9h-2.2l-2.6 3 2.6 3H17v-3l4 4-4 4v-3h-3.1L10.9 13.4 7.9 17H3v-2h4l3.4-4L7 7H3V5h4.9l3 3.6L13.9 5H17z"/></svg></button>
+        <button class="icon-btn" id="btnPrev" title="Назад"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg></button>
+        <button class="play" id="btnPlay" title="Play / Pause (Пробел)"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+        <button class="icon-btn" id="btnNext" title="Вперёд"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg></button>
+        <button class="icon-btn" id="btnRepeat" title="Повтор (R)"><svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2z"/></svg><b class="one">1</b></button>
+      </div>
+      <div class="seek">
+        <span id="tCur">0:00</span>
+        <div class="range" id="seek"><div class="range-fill" id="seekFill"></div><div class="range-knob" id="seekKnob"></div></div>
+        <span id="tDur">0:00</span>
+      </div>
+    </div>
+    <div class="bar-right">
+      <canvas id="miniViz" width="120" height="36"></canvas>
+      <button class="icon-btn" id="btnLyricsBar" title="Текст песни (T)"><svg viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 1 4 4v5a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4zm-7 9h2a5 5 0 0 0 10 0h2a7 7 0 0 1-6 6.9V21h-2v-3.1A7 7 0 0 1 5 11z"/></svg></button>
+      <button class="icon-btn" id="btnQueueBar" title="Очередь (Q)"><svg viewBox="0 0 24 24"><path d="M3 5h13v2H3zm0 4h13v2H3zm0 4h8v2H3zm11 0 7 4-7 4z"/></svg></button>
+      <button class="icon-btn desk-only" id="btnMini" title="Мини-плеер поверх окон"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zm2 2v10h14V7zm6 4h7v5h-7z"/></svg></button>
+      <button class="icon-btn" id="btnSurrBar" title="Объёмный звук"><svg viewBox="0 0 24 24"><path d="M12 10.2a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6z"/><path d="M12 6.5c5.5 0 10 2.5 10 5.5s-4.5 5.5-10 5.5S2 15 2 12s4.5-5.5 10-5.5zm0 2C7.4 8.5 4 10.3 4 12s3.4 3.5 8 3.5 8-1.8 8-3.5-3.4-3.5-8-3.5z"/><path d="M11 1.5h2v3.5h-2zM11 19h2v3.5h-2z"/></svg></button>
+      <button class="icon-btn" id="btnMute" title="Звук (M)"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7l-1.4-1.4a3 3 0 0 0 0-4.2zM18.5 6a8.5 8.5 0 0 1 0 12l-1.4-1.4a6.5 6.5 0 0 0 0-9.2z"/></svg></button>
+      <div class="range vol" id="vol"><div class="range-fill" id="volFill"></div><div class="range-knob" id="volKnob"></div></div>
+    </div>
+  </footer>
+</div>
+
+<!-- IMMERSIVE -->
+<div class="immersive" id="immersive">
+  <canvas class="imm-bgc" id="immBg" width="48" height="48"></canvas>
+  <canvas class="imm-bgc imm-bgc-previous" id="immBgPrevious" width="48" height="48" aria-hidden="true"></canvas>
+  <div class="imm-aur"><i></i><i></i><i></i></div>
+  <canvas id="ringViz"></canvas>
+  <canvas id="vizPrevious" aria-hidden="true"></canvas>
+  <div class="imm-flash"></div>
+  <div class="imm-vig"></div>
+  <div class="imm-badge" id="immBadge"><span class="dot"></span><span class="imm-badge-label">ВИЗУАЛИЗАТОР ·</span> <b id="immStyleName">Кольцо</b></div>
+  <div class="imm-stage"><div class="imm-art" id="immArt"></div></div>
+  <div class="imm-meta"><div class="imm-title" id="immTitle"></div><div class="imm-artist" id="immArtist"></div>
+    <div class="imm-lyr" id="immLyr"><p class="cur"></p><p class="nx"></p></div></div>
+  <div class="imm-ctrl" id="immCtrl">
+    <div class="imm-prog"><span id="immT1">0:00</span><div class="imm-bar" id="immBar"><i id="immFill"></i></div><span id="immT2">0:00</span></div>
+    <div class="imm-btns">
+      <button class="icon-btn" id="immLike" title="В любимое"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.7-9.3C.7 8.2 2.9 4 6.9 4c2.2 0 3.6 1.2 5.1 3 1.5-1.8 2.9-3 5.1-3 4 0 6.2 4.2 4.6 7.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <button class="icon-btn" id="immPrev" title="Назад"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zm3.5 7L19 5v14z"/></svg></button>
+      <button class="imm-play" id="immPlay" title="Play / Pause"><svg class="ic-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="ic-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+      <button class="icon-btn" id="immNext" title="Вперёд"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM5 5l9.5 7L5 19z"/></svg></button>
+      <button class="icon-btn" id="immLyrBtn" title="Текст в визуализаторе"><svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h10v2H4zm0 5h16v2H4z"/></svg></button>
+    </div>
+  </div>
+<div class="imm-tools"><button class="icon-btn" id="immStyle" title="Сменить стиль"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg></button><button class="icon-btn imm-fs" id="immFs" title="Во весь экран (F11)"><svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4zm10 0h6v6h-2V6h-4zM4 14h2v4h4v2H4zm14 0h2v6h-6v-2h4z"/></svg></button><button class="icon-btn imm-close" id="immClose" title="Закрыть (Esc)"><svg viewBox="0 0 24 24"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6 10.6 12 5 6.4z"/></svg></button></div>
+</div>
+
+<!-- QUEUE -->
+<div class="qpanel" id="qPanel">
+  <div class="qp-head"><button class="icon-btn" id="qpClose" title="Закрыть"><svg viewBox="0 0 24 24"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6 10.6 12 5 6.4z"/></svg></button><div class="qp-ttl"><b>Очередь</b><small id="qpSub"></small></div></div>
+  <div class="qp-acts"><button class="chip" data-qa="shuffle">⤮ Перемешать</button><button class="chip" data-qa="mix">🌊 Микс</button><button class="chip" data-qa="save">＋ В плейлист</button><button class="chip" data-qa="clear">Очистить</button></div>
+  <div class="qp-list" id="qpList"></div>
+</div>
+
+<!-- LYRICS -->
+<div class="lyr" id="lyr">
+  <div class="lyr-bg" id="lyrBg"></div>
+  <div class="lyr-head"><div class="lyr-art" id="lyrArt"></div><div class="lyr-meta"><b id="lyrTitle"></b><small id="lyrArtist"></small></div><button class="icon-btn" id="lyrFind" title="Найти другой текст"><svg viewBox="0 0 24 24"><path d="M10.5 3a7.5 7.5 0 0 1 6 12l4.5 4.5-1.5 1.5-4.5-4.5A7.5 7.5 0 1 1 10.5 3zm0 2.2a5.3 5.3 0 1 0 0 10.6 5.3 5.3 0 0 0 0-10.6z"/></svg></button><button class="icon-btn" id="lyrClose" title="Закрыть (Esc)"><svg viewBox="0 0 24 24"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6 10.6 12 5 6.4z"/></svg></button></div>
+  <div class="lyr-scroll" id="lyrScroll"><div class="lyr-lines" id="lyrLines"></div></div>
+  <div class="lyr-foot"><button class="lyr-btn" id="lyrPrev"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg></button><button class="lyr-btn big" id="lyrPlay"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button><button class="lyr-btn" id="lyrNext"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg></button><button class="chip" id="lyrSync" hidden>Синхронизация</button><div class="lyr-timing" id="lyrTiming" hidden><small>Текст опережает музыку? Нажмите «Позже». Меняется только текст, не звук.</small><div class="lyr-timing-row"><button class="chip" data-lyr-shift="-0.5">Раньше −0,5 с</button><button class="chip" data-lyr-shift="reset">Сброс</button><button class="chip" data-lyr-shift="0.5">Позже +0,5 с</button></div><output id="lyrDelay">Задержка текста: 0 с</output><button class="chip" data-lyr="reload">Обновить текст</button></div><div class="lyr-src" id="lyrSrc" translate="no"></div></div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modalBg"><div class="modal" id="modal"></div></div>
+<div class="ctx" id="ctx"></div>
+<div class="offline-status" id="offlineStatus" role="status" hidden>Нет интернета · Офлайн-режим</div>
+<div class="toasts" id="toasts"></div>
+<div class="drop" id="drop"><div><b>Перетащите файлы сюда</b><span>MP3, FLAC, WAV, OGG, M4A, OPUS</span></div></div>
+<input type="file" id="fileIn" accept="audio/*,.mp3,.flac,.wav,.ogg,.m4a,.aac,.opus,.webm" multiple hidden>
+<audio id="audio" preload="auto"></audio>
+<audio id="audio2" preload="auto"></audio>
+
+<script src="youtube-loader.js"></script>
+<script src="config.js"></script>
+<script src="i18n.js"></script>
+<script src="yt.js"></script>
+<script src="yt-recovery.js"></script>
+<script src="cover-tools.js"></script>
+<script src="accent-core.js"></script>
+<script src="experience.js"></script>
+<script src="recommendations.js"></script>
+<script src="pulse-meter.js"></script>
+<script src="visual-scenes.js"></script>
+<script src="navigation-motion.js"></script>
+<script src="insights.js"></script>
+<script src="playback-health.js"></script>
+<script src="ui-icon-art.js"></script>
+<script src="ui-icons.js"></script>
+<script src="wallpaper-runtime.js"></script>
+<script src="app.js"></script>
+<script src="cloud.js"></script>
+</body>
+</html>

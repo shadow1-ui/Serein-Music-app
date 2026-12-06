@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="34" android:compileSdkVersionCodename="14" package="com.pulse.player" platformBuildVersionCode="34" platformBuildVersionName="14">
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <application android:allowBackup="true" android:hardwareAccelerated="true" android:icon="@mipmap/ic_pulse" android:label="Serein" android:roundIcon="@mipmap/ic_pulse" android:theme="@style/Pulse" android:usesCleartextTraffic="false">
+        <activity android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|density" android:exported="true" android:launchMode="singleTask" android:name="com.pulse.player.MainActivity" android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:host="auth" android:scheme="pulse"/>
+                <data android:host="track" android:scheme="pulse"/>
+                <data android:host="playlist" android:scheme="pulse"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="serein" android:host="playlist"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="https" android:host="music.pulse-apps.workers.dev" android:pathPrefix="/shared/"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="text/plain"/>
+            </intent-filter>
+        </activity>
+        <activity-alias android:enabled="true" android:exported="true" android:icon="@mipmap/ic_pulse" android:label="Serein" android:name="com.pulse.player.Icon_pulse" android:roundIcon="@mipmap/ic_pulse" android:targetActivity="com.pulse.player.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/ic_neon" android:label="Serein" android:name="com.pulse.player.Icon_neon" android:roundIcon="@mipmap/ic_neon" android:targetActivity="com.pulse.player.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/ic_sakurapulse" android:label="Serein" android:name="com.pulse.player.Icon_sakurapulse" android:roundIcon="@mipmap/ic_sakurapulse" android:targetActivity="com.pulse.player.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/ic_onigirip" android:label="Serein" android:name="com.pulse.player.Icon_onigirip" android:roundIcon="@mipmap/ic_onigirip" android:targetActivity="com.pulse.player.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/ic_nekopulse" android:label="Serein" android:name="com.pulse.player.Icon_nekopulse" android:roundIcon="@mipmap/ic_nekopulse" android:targetActivity="com.pulse.player.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/ic_nekonoir" android:label="Serein" android:name="com.pulse.player.Icon_nekonoir" android:roundIcon="@mipmap/ic_nekonoir" android:targetActivity="com.pulse.player.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/ic_neko" android:label="Serein" android:name="com.pulse.player.Icon_neko" android:roundIcon="@mipmap/ic_neko" android:targetActivity="com.pulse.player.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/ic_catears" android:label="Serein" android:name="com.pulse.player.Icon_catears" android:roundIcon="@mipmap/ic_catears" android:targetActivity="com.pulse.player.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/ic_paw" android:label="Serein" android:name="com.pulse.player.Icon_paw" android:roundIcon="@mipmap/ic_paw" android:targetActivity="com.pulse.player.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/ic_kawaii" android:label="Serein" android:name="com.pulse.player.Icon_kawaii" android:roundIcon="@mipmap/ic_kawaii" android:targetActivity="com.pulse.player.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/ic_onigiri" android:label="Serein" android:name="com.pulse.player.Icon_onigiri" android:roundIcon="@mipmap/ic_onigiri" android:targetActivity="com.pulse.player.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/ic_magical" android:label="Serein" android:name="com.pulse.player.Icon_magical" android:roundIcon="@mipmap/ic_magical" android:targetActivity="com.pulse.player.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/ic_usagi" android:label="Serein" android:name="com.pulse.player.Icon_usagi" android:roundIcon="@mipmap/ic_usagi" android:targetActivity="com.pulse.player.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/ic_sakura" android:label="Serein" android:name="com.pulse.player.Icon_sakura" android:roundIcon="@mipmap/ic_sakura" android:targetActivity="com.pulse.player.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/ic_tokyo" android:label="Serein" android:name="com.pulse.player.Icon_tokyo" android:roundIcon="@mipmap/ic_tokyo" android:targetActivity="com.pulse.player.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/ic_oto" android:label="Serein" android:name="com.pulse.player.Icon_oto" android:roundIcon="@mipmap/ic_oto" android:targetActivity="com.pulse.player.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/ic_japan" android:label="Serein" android:name="com.pulse.player.Icon_japan" android:roundIcon="@mipmap/ic_japan" android:targetActivity="com.pulse.player.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/ic_torii" android:label="Serein" android:name="com.pulse.player.Icon_torii" android:roundIcon="@mipmap/ic_torii" android:targetActivity="com.pulse.player.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/ic_fuji" android:label="Serein" android:name="com.pulse.player.Icon_fuji" android:roundIcon="@mipmap/ic_fuji" android:targetActivity="com.pulse.player.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/ic_seigaiha" android:label="Serein" android:name="com.pulse.player.Icon_seigaiha" android:roundIcon="@mipmap/ic_seigaiha" android:targetActivity="com.pulse.player.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/ic_gold" android:label="Serein" android:name="com.pulse.player.Icon_gold" android:roundIcon="@mipmap/ic_gold" android:targetActivity="com.pulse.player.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/ic_cyber" android:label="Serein" android:name="com.pulse.player.Icon_cyber" android:roundIcon="@mipmap/ic_cyber" android:targetActivity="com.pulse.player.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/ic_aurora" android:label="Serein" android:name="com.pulse.player.Icon_aurora" android:roundIcon="@mipmap/ic_aurora" android:targetActivity="com.pulse.player.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/ic_fire" android:label="Serein" android:name="com.pulse.player.Icon_fire" android:roundIcon="@mipmap/ic_fire" android:targetActivity="com.pulse.player.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/ic_lofi" android:label="Serein" android:name="com.pulse.player.Icon_lofi" android:roundIcon="@mipmap/ic_lofi" android:targetActivity="com.pulse.player.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/ic_space" android:label="Serein" android:name="com.pulse.player.Icon_space" android:roundIcon="@mipmap/ic_space" android:targetActivity="com.pulse.player.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/ic_sunset" android:label="Serein" android:name="com.pulse.player.Icon_sunset" android:roundIcon="@mipmap/ic_sunset" android:targetActivity="com.pulse.player.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/ic_vinyl" android:label="Serein" android:name="com.pulse.player.Icon_vinyl" android:roundIcon="@mipmap/ic_vinyl" android:targetActivity="com.pulse.player.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/ic_ocean" android:label="Serein" android:name="com.pulse.player.Icon_ocean" android:roundIcon="@mipmap/ic_ocean" android:targetActivity="com.pulse.player.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/ic_matrix" android:label="Serein" android:name="com.pulse.player.Icon_matrix" android:roundIcon="@mipmap/ic_matrix" android:targetActivity="com.pulse.player.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/ic_mono" android:label="Serein" android:name="com.pulse.player.Icon_mono" android:roundIcon="@mipmap/ic_mono" android:targetActivity="com.pulse.player.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/ic_dark" android:label="Serein" android:name="com.pulse.player.Icon_dark" android:roundIcon="@mipmap/ic_dark" android:targetActivity="com.pulse.player.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/ic_luna" android:label="Serein" android:name="com.pulse.player.Icon_luna" android:roundIcon="@mipmap/ic_luna" android:targetActivity="com.pulse.player.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/ic_ember" android:label="Serein" android:name="com.pulse.player.Icon_ember" android:roundIcon="@mipmap/ic_ember" android:targetActivity="com.pulse.player.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <receiver android:exported="true" android:label="@string/widget_classic_name" android:name="com.pulse.player.PulseWidget">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info"/>
+        </receiver>
+        <service android:exported="false" android:foregroundServiceType="mediaPlayback" android:name="com.pulse.player.PlayerService"/>
+        <receiver android:exported="false" android:name="com.pulse.player.Updater$Done"/>
+        <receiver android:exported="true" android:label="@string/widget_large_name" android:name="com.pulse.player.PulseWidgetLarge">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_large_info"/>
+        </receiver>
+        <receiver android:exported="true" android:label="@string/widget_compact_name" android:name="com.pulse.player.PulseWidgetCompact">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_compact_info"/>
+        </receiver>
+        <receiver android:exported="true" android:label="@string/widget_playlists_name" android:name="com.pulse.player.PulseWidgetPlaylists">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_playlists_info"/>
+        </receiver>
+        <activity android:excludeFromRecents="true" android:exported="true" android:name="com.pulse.player.WidgetConfigActivity" android:theme="@android:style/Theme.DeviceDefault.Dialog.NoActionBar">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE"/>
+            </intent-filter>
+        </activity>
+        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/ic_ruby" android:label="Serein" android:name="com.pulse.player.Icon_ruby" android:roundIcon="@mipmap/ic_ruby" android:targetActivity="com.pulse.player.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/ic_graphite" android:label="Serein" android:name="com.pulse.player.Icon_graphite" android:roundIcon="@mipmap/ic_graphite" android:targetActivity="com.pulse.player.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/ic_pearl" android:label="Serein" android:name="com.pulse.player.Icon_pearl" android:roundIcon="@mipmap/ic_pearl" android:targetActivity="com.pulse.player.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/ic_volt" android:label="Serein" android:name="com.pulse.player.Icon_volt" android:roundIcon="@mipmap/ic_volt" android:targetActivity="com.pulse.player.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <receiver android:name="com.pulse.player.IconUpdateReceiver" android:exported="false">
+            <intent-filter><action android:name="android.intent.action.MY_PACKAGE_REPLACED"/></intent-filter>
+        </receiver>
+    </application>
+</manifest>

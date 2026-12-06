@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_classic_name">Serein · Player 4 × 1 · classic</string>
+    <string name="widget_compact_name">Serein · Player 2 × 2</string>
+    <string name="widget_large_name">Serein · Player 4 × 2</string>
+    <string name="widget_playlists_name">Serein · Playlists</string>
+</resources>

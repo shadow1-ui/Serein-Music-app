@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_classic_name">Serein · Плеєр 4 × 1 · класичний</string>
+    <string name="widget_compact_name">Serein · Плеєр 2 × 2</string>
+    <string name="widget_large_name">Serein · Плеєр 4 × 2</string>
+    <string name="widget_playlists_name">Serein · Плейлісти</string>
+</resources>

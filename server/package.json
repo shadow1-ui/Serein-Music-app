@@ -1,0 +1,12 @@
+{
+  "name": "pulse-cloud",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "./build-web.sh && wrangler dev",
+    "deploy": "./build-web.sh && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.149.0"
+  }
+}

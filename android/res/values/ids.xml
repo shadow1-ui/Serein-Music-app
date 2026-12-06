@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item type="id" name="w_artist" />
+    <item type="id" name="w_bg" />
+    <item type="id" name="w_cover" />
+    <item type="id" name="w_like" />
+    <item type="id" name="w_next" />
+    <item type="id" name="w_play" />
+    <item type="id" name="w_playbg" />
+    <item type="id" name="w_playbox" />
+    <item type="id" name="w_prev" />
+    <item type="id" name="w_progress" />
+    <item type="id" name="w_root" />
+    <item type="id" name="w_title" />
+    <item type="id" name="wp_0" />
+    <item type="id" name="wp_1" />
+    <item type="id" name="wp_2" />
+    <item type="id" name="wp_3" />
+    <item type="id" name="wp_count_0" />
+    <item type="id" name="wp_count_1" />
+    <item type="id" name="wp_count_2" />
+    <item type="id" name="wp_count_3" />
+    <item type="id" name="wp_edit" />
+    <item type="id" name="wp_icon_0" />
+    <item type="id" name="wp_icon_1" />
+    <item type="id" name="wp_icon_2" />
+    <item type="id" name="wp_icon_3" />
+    <item type="id" name="wp_name_0" />
+    <item type="id" name="wp_name_1" />
+    <item type="id" name="wp_name_2" />
+    <item type="id" name="wp_name_3" />
+    <item type="id" name="wp_title" />
+</resources>

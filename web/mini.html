@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Serein mini</title>
+<link rel="stylesheet" href="ui-icons.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:transparent;overflow:hidden;font:13px/1.3 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none}
+/* the window has a transparent margin of 14px so the soft shadow fits inside and keeps the rounded corners */
+.card{position:absolute;inset:14px;border-radius:18px;background:linear-gradient(135deg,rgba(24,20,40,.97),rgba(10,9,16,.98));border:1px solid rgba(255,255,255,.12);box-shadow:0 6px 14px -6px rgba(0,0,0,.75),0 0 0 .5px rgba(0,0,0,.4);display:flex;align-items:center;gap:12px;padding:10px 12px 26px 10px;overflow:hidden;cursor:grab;transform-origin:50% 50%;transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s}
+.card.grab{cursor:grabbing;transform:scale(.975);box-shadow:0 8px 14px -6px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.08)}
+.card.fly{transform:scale(.96)}
+.card.bx{animation:bx .42s cubic-bezier(.2,.9,.3,1)}.card.by{animation:by .42s cubic-bezier(.2,.9,.3,1)}
+@keyframes bx{0%{transform:scale(.96)}22%{transform:scale(calc(1 - var(--k,.08)),calc(1 + var(--k,.08) * .5))}55%{transform:scale(1.02,.99)}100%{transform:none}}
+@keyframes by{0%{transform:scale(.96)}22%{transform:scale(calc(1 + var(--k,.08) * .5),calc(1 - var(--k,.08)))}55%{transform:scale(.99,1.02)}100%{transform:none}}
+.flash{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;box-shadow:inset 0 0 0 1.5px var(--c1,#ff3d81),inset 0 0 26px -6px var(--c1,#ff3d81)}
+.card.bx .flash,.card.by .flash{animation:fl .5s ease-out}
+@keyframes fl{0%{opacity:1}100%{opacity:0}}
+.glow{position:absolute;inset:-40%;background:radial-gradient(circle at 15% 50%,var(--c1,#ff3d81) 0,transparent 40%),radial-gradient(circle at 90% 40%,var(--c2,#7c5cff) 0,transparent 45%);opacity:.22;pointer-events:none;transition:background 1s}
+.art{width:68px;height:68px;border-radius:12px;background:#222 center/cover;flex:none;position:relative;box-shadow:0 8px 20px -8px #000;pointer-events:none}
+.meta{flex:1;min-width:0;position:relative}
+.t{font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:52px}
+.a{color:rgba(255,255,255,.6);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px;margin-right:8px}
+.ctl{display:flex;align-items:center;gap:4px;margin-top:7px}
+button{background:none;border:0;color:#fff;cursor:pointer;display:grid;place-items:center;border-radius:50%;width:30px;height:30px;transition:background .15s,transform .1s;flex:none}
+button:hover{background:rgba(255,255,255,.12)}button:active{transform:scale(.9)}
+button svg{width:17px;height:17px;fill:currentColor}
+#play{width:36px;height:36px;background:#fff;color:#000}#play:hover{background:#fff}
+#play svg{width:19px;height:19px}
+#like.on{color:#ff3d81}
+.vol{display:flex;align-items:center;gap:2px;margin-left:auto}
+#mute{color:rgba(255,255,255,.75)}#mute .i-m{display:none}.muted #mute .i-v{display:none}.muted #mute .i-m{display:block}
+.rng{position:relative;width:64px;height:18px;cursor:pointer;touch-action:none}
+.rng::before{content:'';position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;border-radius:4px;background:rgba(255,255,255,.14)}
+.rng i{position:absolute;left:0;top:50%;height:4px;margin-top:-2px;border-radius:4px;background:linear-gradient(90deg,var(--c1,#ff3d81),var(--c2,#7c5cff));pointer-events:none}
+.rng b{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.5);transform:scale(.85);transition:transform .15s;pointer-events:none}
+.rng:hover b,.rng.drag b{transform:scale(1.1)}
+.top{position:absolute;top:6px;right:6px;display:flex;gap:2px;z-index:2}
+.top button{width:26px;height:26px;color:rgba(255,255,255,.6)}.top button svg{width:14px;height:14px}
+.top button:hover{color:#fff}
+.bot{position:absolute;left:12px;right:12px;bottom:5px;display:flex;align-items:center;gap:8px;font-size:10.5px;color:rgba(255,255,255,.5);font-variant-numeric:tabular-nums}
+.bot span{flex:none;min-width:30px}.bot span:last-child{text-align:right}
+#prog{flex:1;width:auto}
+#prog::before,#prog i{height:4px;margin-top:-2px}
+#prog i{background:linear-gradient(90deg,var(--c1,#ff3d81),var(--c3,#00e0ff))}
+#prog:hover::before,#prog:hover i,#prog.drag::before,#prog.drag i{height:6px;margin-top:-3px}
+.i-pause{display:none}.playing .i-pause{display:block}.playing .i-play{display:none}
+</style></head>
+<body>
+<div class="card" id="card"><div class="glow"></div><div class="flash"></div>
+  <div class="art" id="art"></div>
+  <div class="meta"><div class="t" id="t" translate="no">Serein</div><div class="a" id="a" translate="no">Ничего не играет</div>
+    <div class="ctl">
+      <button id="prev" title="Назад"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg></button>
+      <button id="play" title="Play / Pause"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+      <button id="next" title="Вперёд"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg></button>
+      <button id="like" title="В любимое"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11.3A4.7 4.7 0 0 1 12 6.5a4.7 4.7 0 0 1 8 3.2C20 15.8 12 21 12 21z"/></svg></button>
+      <div class="vol"><button id="mute" title="Громкость"><svg class="i-v" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7l-1.4-1.4a3 3 0 0 0 0-4.2zM18.4 6a8.5 8.5 0 0 1 0 12L17 16.6a6.5 6.5 0 0 0 0-9.2z"/></svg><svg class="i-m" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 9.4 17.4 8l2.1 2.1L21.6 8 23 9.4 20.9 11.5 23 13.6 21.6 15l-2.1-2.1-2.1 2.1-1.4-1.4 2.1-2.1z"/></svg></button><div class="rng" id="vol"><i></i><b></b></div></div>
+    </div>
+  </div>
+  <div class="top"><button id="restore" title="Открыть Serein"><svg viewBox="0 0 24 24"><path d="M4 4h7v2H7.4l5.3 5.3-1.4 1.4L6 7.4V11H4zm16 16h-7v-2h3.6l-5.3-5.3 1.4-1.4 5.3 5.3V13h2z"/></svg></button><button id="close" title="Закрыть мини-плеер"><svg viewBox="0 0 24 24"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6 10.6 12 5 6.4z"/></svg></button></div>
+  <div class="bot"><span id="tp"></span><div class="rng" id="prog"><i></i><b></b></div><span id="td"></span></div>
+</div>
+<script src="i18n.js"></script>
+<script src="ui-icon-art.js"></script>
+<script src="ui-icons.js"></script>
+<script>
+const $ = s => document.querySelector(s), P = window.PulseDesktop || { cmd() {}, onState() {}, onBump() {} };
+SereinIcons.apply('classic');
+const fmt = s => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+let st = { dur: 0, pos: 0, playing: false, vol: .8 }, at = performance.now(), seekDrag = null, volDrag = null;
+const paintVol = () => { const v = volDrag != null ? volDrag : (st.muted ? 0 : st.vol ?? .8), r = $('#vol'); r.querySelector('i').style.width = v * 100 + '%'; r.querySelector('b').style.left = v * 100 + '%'; document.body.classList.toggle('muted', !!st.muted || v === 0); };
+P.onState(s => {
+  st = s; at = performance.now();
+  I18N.set(s.lang || I18N.lang);
+  if(document.body.dataset.iconStyle !== (s.iconStyle || 'classic')) SereinIcons.apply(s.iconStyle || 'classic');
+  $('#t').textContent = s.title; $('#a').textContent = s.hasTrack===false ? I18N.tr(s.artist) : s.artist; document.title = s.title + ' — Serein';
+  $('#art').style.backgroundImage = s.cover ? `url("${s.cover}")` : s.grad;
+  document.body.classList.toggle('playing', s.playing); $('#like').classList.toggle('on', s.liked);
+  if (s.c) ['--c1', '--c2', '--c3'].forEach((k, i) => document.documentElement.style.setProperty(k, s.c[i]));
+  paintVol();
+});
+(function tick() {
+  requestAnimationFrame(tick);
+  const d = st.dur || 0, pos = seekDrag != null ? seekDrag * d : st.pos + (st.playing ? (performance.now() - at) / 1000 : 0), f = d ? Math.min(1, pos / d) : 0, r = $('#prog');
+  r.querySelector('i').style.width = f * 100 + '%'; r.querySelector('b').style.left = f * 100 + '%';
+  $('#tp').textContent = d ? fmt(pos) : ''; $('#td').textContent = d ? fmt(d) : '';
+})();
+// a slider you can click or drag (seek bar and volume)
+function slider(el, move, done) {
+  el.addEventListener('pointerdown', e => {
+    e.stopPropagation(); el.setPointerCapture(e.pointerId); el.classList.add('drag');
+    const at = ev => { const r = el.getBoundingClientRect(); return Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width)); };
+    move(at(e));
+    const mv = ev => move(at(ev)), up = ev => { el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); el.classList.remove('drag'); done(at(ev)); };
+    el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  });
+}
+slider($('#prog'), f => { seekDrag = f; }, f => { if (st.dur) { P.cmd('seek:' + (f * st.dur).toFixed(1)); st.pos = f * st.dur; at = performance.now(); } seekDrag = null; });
+let vt = 0;
+slider($('#vol'), f => { volDrag = f; paintVol(); const n = performance.now(); if (n - vt > 60) { vt = n; P.cmd('vol:' + f.toFixed(3)); } }, f => { P.cmd('vol:' + f.toFixed(3)); st.vol = f; st.muted = false; volDrag = null; paintVol(); });
+$('#play').onclick = () => P.cmd('toggle'); $('#next').onclick = () => P.cmd('next'); $('#prev').onclick = () => P.cmd('prev'); $('#like').onclick = () => P.cmd('like');
+$('#restore').onclick = () => P.cmd('restore'); $('#close').onclick = () => P.cmd('close'); $('#mute').onclick = () => P.cmd('mute');
+addEventListener('wheel', e => P.cmd(e.deltaY < 0 ? 'volup' : 'voldown'), { passive: true });
+// moving the window: drag it anywhere, or throw it — it flies on, bounces off the screen edges and stays on screen
+const card = $('#card');
+card.addEventListener('pointerdown', e => {
+  if (e.button !== 0 || e.target.closest('button,.rng')) return;
+  card.setPointerCapture(e.pointerId); card.classList.remove('bx', 'by', 'fly'); card.classList.add('grab'); P.cmd('drag:start');
+  const mv = () => P.cmd('drag:move'), up = () => { card.removeEventListener('pointermove', mv); card.removeEventListener('pointerup', up); card.removeEventListener('pointercancel', up); card.classList.remove('grab'); P.cmd('drag:end'); };
+  card.addEventListener('pointermove', mv); card.addEventListener('pointerup', up); card.addEventListener('pointercancel', up);
+});
+P.onBump && P.onBump((kind, k) => {
+  if (kind === 'fly') { card.classList.add('fly'); return; }
+  if (kind === 'stop') { card.classList.remove('fly'); return; }
+  card.classList.remove('bx', 'by', 'fly'); void card.offsetWidth; card.style.setProperty('--k', String(Math.min(.12, Math.max(.03, k)))); card.classList.add(kind === 'x' ? 'bx' : 'by');
+});
+card.addEventListener('animationend', () => card.classList.remove('bx', 'by'));
+</script>
+</body></html>

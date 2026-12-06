@@ -1,0 +1,16 @@
+node_modules/
+.build/
+android/out/
+android/*.keystore
+android/*.jks
+private/
+server/public/
+server/.wrangler/
+server/.dev.vars*
+server/wrangler.toml
+.env
+.env.*
+*.p12
+*.pfx
+*.pem
+*.key

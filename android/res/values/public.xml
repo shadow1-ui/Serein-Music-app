@@ -55,6 +55,8 @@
     <public type="drawable" name="icbg_pearl" id="0x7f020033" />
     <public type="drawable" name="icbg_ruby" id="0x7f020034" />
     <public type="drawable" name="icbg_volt" id="0x7f020035" />
+    <public type="drawable" name="icbg_frost" id="0x7f020036" />
+    <public type="drawable" name="icbg_festive" id="0x7f020037" />
     <public type="id" name="w_artist" id="0x7f030000" />
     <public type="id" name="w_bg" id="0x7f030001" />
     <public type="id" name="w_cover" id="0x7f030002" />
@@ -127,6 +129,8 @@
     <public type="mipmap" name="ic_pearl" id="0x7f050023" />
     <public type="mipmap" name="ic_ruby" id="0x7f050024" />
     <public type="mipmap" name="ic_volt" id="0x7f050025" />
+    <public type="mipmap" name="ic_frost" id="0x7f050026" />
+    <public type="mipmap" name="ic_festive" id="0x7f050027" />
     <public type="string" name="w_desc" id="0x7f060000" />
     <public type="string" name="widget_classic_name" id="0x7f060001" />
     <public type="string" name="widget_compact_name" id="0x7f060002" />

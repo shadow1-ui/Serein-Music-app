@@ -35,6 +35,18 @@
                 <data android:mimeType="text/plain"/>
             </intent-filter>
         </activity>
+        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/ic_frost" android:label="Serein" android:name="com.pulse.player.Icon_frost" android:roundIcon="@mipmap/ic_frost" android:targetActivity="com.pulse.player.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/ic_festive" android:label="Serein" android:name="com.pulse.player.Icon_festive" android:roundIcon="@mipmap/ic_festive" android:targetActivity="com.pulse.player.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
         <activity-alias android:enabled="true" android:exported="true" android:icon="@mipmap/ic_pulse" android:label="Serein" android:name="com.pulse.player.Icon_pulse" android:roundIcon="@mipmap/ic_pulse" android:targetActivity="com.pulse.player.MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>

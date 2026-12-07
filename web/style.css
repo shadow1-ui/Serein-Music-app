@@ -2316,3 +2316,41 @@ body[data-anim=none] .fs-opt{opacity:1;transform:none}
 
 body[data-anim=none] .switch::after,body[data-anim=none] .dl-bar i{transition:none!important}
 @media(prefers-reduced-motion:reduce){.switch::after,.dl-bar i{transition:none!important}}
+
+/* Desktop playlist collection. The mobile collection keeps its own layout. */
+@media (min-width:821px){
+ .collection-view{max-width:1250px;margin:auto;padding:42px clamp(26px,4vw,54px) 72px}
+ .collection-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;padding-bottom:30px;border-bottom:1px solid var(--line)}
+ .collection-head .mega{font-size:clamp(38px,4vw,64px);margin:12px 0 0}
+ .collection-actions{display:flex;gap:10px;flex-wrap:wrap}
+ .collection-section{margin-top:32px}
+ .collection-section-head{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
+ .collection-section-head h2{font-size:20px;letter-spacing:-.025em}
+ .collection-section-head span{font-size:13px;color:var(--mut)}
+ .collection-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),200px));gap:16px}
+ .collection-special{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));max-width:560px}
+ .collection-special .collection-card{display:flex;align-items:center;gap:14px}
+ .collection-special .collection-art{width:76px;flex:none}
+ .collection-special .collection-meta{padding:0;flex:1}
+ .collection-special .collection-play{width:32px;height:32px;right:5px;bottom:5px}
+ .collection-card{min-width:0;padding:11px;border:1px solid var(--line);border-radius:18px;background:var(--glass2);cursor:pointer;transition:background .2s,transform .2s,border-color .2s}
+ .collection-card:hover,.collection-card:focus-within{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.22);transform:translateY(-3px)}
+ .collection-art{position:relative;aspect-ratio:1;overflow:hidden;border-radius:12px;background:var(--glass)}
+ .collection-art>.pl-cov{width:100%;height:100%}
+ .collection-play{position:absolute;right:10px;bottom:10px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#111;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.3);opacity:0;transform:translateY(6px);transition:transform .2s,opacity .2s}
+ .collection-play svg{width:19px;height:19px}
+ .collection-card:hover .collection-play,.collection-card:focus-within .collection-play{opacity:1;transform:none}
+ .collection-meta{display:flex;align-items:center;gap:4px;padding:12px 0 1px}
+ .collection-text{min-width:0;flex:1}.collection-text b,.collection-text small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.collection-text b{font-size:15px;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}.collection-text small{font-size:12px;color:var(--mut);margin-top:3px}
+ .collection-more{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--mut);flex:none}.collection-more:hover{background:var(--glass2);color:var(--txt)}
+ .collection-empty{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--glass2)}
+ .collection-empty-icon{display:grid;place-items:center;width:52px;height:52px;border-radius:15px;background:linear-gradient(135deg,var(--c1),var(--c2));color:white;flex:none}
+ .collection-empty b,.collection-empty small{display:block}.collection-empty small{color:var(--mut);margin-top:4px}.collection-empty .btn{margin-left:auto;white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){.collection-card,.collection-play{transition:none}}
+@media (min-width:821px) and (max-height:740px){
+ .side{padding-top:14px}.side .logo,body.side-compact .side .logo{padding-bottom:12px}
+ .side .nav{gap:2px}.side .nav button,body.side-compact .side .nav button{padding-top:7px;padding-bottom:7px;min-height:38px}
+ .side-actions{margin:10px 0 4px;gap:5px}.side-actions button,body.side-compact .side-actions button{height:38px;min-height:38px;padding-top:7px;padding-bottom:7px}
+ .side-head,body.side-compact .side-head{padding-top:8px}
+}

@@ -8,15 +8,15 @@ English · [Українська](README.uk.md) · [Русский](README.ru.md
 
 Your files. Your playlists. Your rhythm. One space for everything you love to hear.
 
-**[↗ Explore the website](https://serein.pulse-apps.workers.dev/?lang=en)** · [Open web player](https://music.pulse-apps.workers.dev) · [All changes in 1.9.72](https://github.com/shadow1-ui/Serein-Music-app/releases/tag/v1.9.72)
+**[↗ Explore the website](https://serein.pulse-apps.workers.dev/?lang=en)** · [Open web player](https://music.pulse-apps.workers.dev) · [All changes in 1.9.73](https://github.com/shadow1-ui/Serein-Music-app/releases/tag/v1.9.73)
 
 </div>
 
-## Download Serein 1.9.72
+## Download Serein 1.9.73
 
 <p align="center">
-<a href="https://github.com/shadow1-ui/Serein-Music-app/releases/download/v1.9.72/Serein-Setup-1.9.72.exe"><img src="assets/download-windows-en.png" width="420" alt="Download for Windows · Windows 10 / 11"></a>
-<a href="https://github.com/shadow1-ui/Serein-Music-app/releases/download/v1.9.72/Serein-Android-1.9.72.apk"><img src="assets/download-android-en.png" width="420" alt="Download for Android · Android 7.0+"></a>
+<a href="https://github.com/shadow1-ui/Serein-Music-app/releases/download/v1.9.73/Serein-Setup-1.9.73.exe"><img src="assets/download-windows-en.png" width="420" alt="Download for Windows · Windows 10 / 11"></a>
+<a href="https://github.com/shadow1-ui/Serein-Music-app/releases/download/v1.9.73/Serein-Android-1.9.73.apk"><img src="assets/download-android-en.png" width="420" alt="Download for Android · Android 7.0+"></a>
 </p>
 
 ![Serein desktop interface](assets/serein-desktop-en.webp)

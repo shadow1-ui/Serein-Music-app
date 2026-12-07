@@ -8,7 +8,7 @@ SetCompressor lzma
 !include "LogicLib.nsh"
 !include "FileFunc.nsh"
 !define APP "Serein"
-!define VER "1.9.72"
+!define VER "1.9.73"
 !define UKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\PULSE"
 Name "${APP}"
 OutFile "${BUILD}/Serein-Setup-${VER}.exe"
